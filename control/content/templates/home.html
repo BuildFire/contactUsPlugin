@@ -37,6 +37,10 @@
            ng-enter="ContentHome.setCoordinates()"
            ng-change="ContentHome.clearData()"
            ng-paste="ContentHome.locationAutocompletePaste();">
+    <p class="info-note margin-top-ten margin-bottom-zero" ng-if="ContentHome.isMapsKeyMissing">
+      Address search and the map need a Google Maps API key.
+      Add one in <a href="" ng-click="ContentHome.openIntegrations()">Integrations</a>.
+    </p>
     <br>
 
     <div class="alert alert-danger alert-sm text-center"

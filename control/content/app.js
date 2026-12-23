@@ -21,9 +21,8 @@
     .service('ScriptLoaderService', ['$q', function ($q) {
       this.loadScript = function () {
         const deferred = $q.defer();
-        const {apiKeys} = buildfire.getContext();
-        const {googleMapKey} = apiKeys;
-        const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${googleMapKey}`;
+        const {key} = bfGoogleMaps.getGoogleMapsKey();
+        const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${key}`;
         const script = document.createElement('script');
         script.type = 'text/javascript';
         script.src = url;
@@ -71,7 +70,10 @@
           var options = {
             types: ['geocode', 'establishment']
           };
-          var autocomplete = new google.maps.places.Autocomplete(element[0], options);
+          var useNewPlaces = bfGoogleMaps.getGoogleMapsKey().path === bfGoogleMaps.MAPS_PATHS.NEW;
+          var autocomplete = useNewPlaces
+            ? new bfGoogleMaps.PlacesAutocomplete(element[0])
+            : new google.maps.places.Autocomplete(element[0], options);
           autocomplete.addListener('place_changed', function () {
             var place = autocomplete.getPlace();
             var location = place.formatted_address;

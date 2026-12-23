@@ -40,7 +40,7 @@
     "en"
   ],
   "usesApiKeys": [
-    { "name": "googleMapKey" }
+    { "name": "googleMapKeyV2" }
   ],
   "media": [
     {

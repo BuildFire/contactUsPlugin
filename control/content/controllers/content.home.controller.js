@@ -307,6 +307,14 @@
                     }
                 };
 
+                /** Without a Google Maps key, a hint shows under the address field. */
+                ContentHome.isMapsKeyMissing = !bfGoogleMaps.getGoogleMapsKey().key;
+
+                /** Opens Integrations on its API & Services tab. The plugin is in an iframe, so the control panel does it. */
+                ContentHome.openIntegrations = function () {
+                    buildfire.navigation.openWindow('/#/integrations?tabName=apiKeys', '_self');
+                };
+
                 ContentHome.locationAutocompletePaste = function () {
                     function error() {
                         ContentHome.validCopyAddressFailure = true;
