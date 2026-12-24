@@ -153,9 +153,8 @@
       })
       .service('ScriptLoaderService', ['$q', function ($q) {
           this.loadScript = function () {
-              const { apiKeys } = buildfire.getContext();
-              const { googleMapKey } = apiKeys;
-              const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${googleMapKey}`;
+              const { key } = bfGoogleMaps.getGoogleMapsKey();
+              const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${key}`;
               const deferred = $q.defer();
               // Check if script is already loaded
               if (document.querySelector(`script[src="${url}"]`)) {
